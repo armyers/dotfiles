@@ -27,6 +27,40 @@
     }
   },
   {
+    "name": "2x2 grid",
+    "diagram": [
+      "+----------+----------+",
+      "|          |          |",
+      "|          |          |",
+      "+----------+----------+",
+      "|          |          |",
+      "|          |          |",
+      "+----------+----------+"
+    ],
+    "layout": {
+      "split": {
+        "direction": "horizontal",
+        "ratio": 0.5,
+        "before": {
+          "split": {
+            "direction": "vertical",
+            "ratio": 0.5,
+            "before": "pane",
+            "after": "pane"
+          }
+        },
+        "after": {
+          "split": {
+            "direction": "vertical",
+            "ratio": 0.5,
+            "before": "pane",
+            "after": "pane"
+          }
+        }
+      }
+    }
+  },
+  {
     "name": "single",
     "diagram": [
       "+---------------------+",
@@ -74,40 +108,6 @@
         "ratio": 0.5,
         "before": "pane",
         "after": "pane"
-      }
-    }
-  },
-  {
-    "name": "2x2 grid",
-    "diagram": [
-      "+----------+----------+",
-      "|          |          |",
-      "|          |          |",
-      "+----------+----------+",
-      "|          |          |",
-      "|          |          |",
-      "+----------+----------+"
-    ],
-    "layout": {
-      "split": {
-        "direction": "horizontal",
-        "ratio": 0.5,
-        "before": {
-          "split": {
-            "direction": "vertical",
-            "ratio": 0.5,
-            "before": "pane",
-            "after": "pane"
-          }
-        },
-        "after": {
-          "split": {
-            "direction": "vertical",
-            "ratio": 0.5,
-            "before": "pane",
-            "after": "pane"
-          }
-        }
       }
     }
   }

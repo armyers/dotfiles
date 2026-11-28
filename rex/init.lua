@@ -94,6 +94,38 @@ rex.bind("cmd+shift+p", "switch_session")
 rex.bind("cmd+shift+o", "last_session")
 rex.bind("cmd+shift+n", "new_named_session")
 
+-- Save the active window's pane layout to layouts.json (used by the
+-- cmd+shift+n layout picker). A floating pane runs save-layout.py, which
+-- shows a diagram and asks for a name.
+local save_layout_script = (os.getenv("HOME") or "") .. "/.dotfiles/rex/save-layout.py"
+
+rex.action({
+	name = "save_layout",
+	title = "Save Current Layout",
+	run = function(ctx)
+		local _, err = rex.session.new_layer({
+			session_id = ctx.session_id,
+			bounds = { 0.25, 0.2, 0.5, 0.6 },
+			focus = true,
+			layout = {
+				block = {
+					flavor = "com.superlogical.terminal.shell",
+					label = "save layout",
+					options = {
+						path_prepend = { rex_bin_dir },
+						command = { "/usr/bin/python3", save_layout_script, ctx.session_id },
+					},
+				},
+			},
+		})
+		if err ~= nil then
+			error(err, 0)
+		end
+	end,
+})
+
+rex.bind("cmd+shift+s", "save_layout")
+
 -- panes ----------------------------------------------------------------------
 
 -- Last-pane toggle, scoped to the current session (client.navigate.back also
@@ -186,3 +218,22 @@ rex.bind("ctrl+shift+cmd+p", "show_keymap")
 -- terminal -------------------------------------------------------------------
 
 -- shift+enter inserts a newline (LF is ctrl+j), as in Ghostty
+
+rex.action({
+	name = "insert_newline",
+	title = "Insert Newline",
+	run = function(ctx)
+		if not ctx.block_id then
+			return
+		end
+		local _, err = rex.block.call("com.superlogical.terminal", "write", {
+			block_id = ctx.block_id,
+			data = "\n",
+		})
+		if err ~= nil then
+			error(err, 0)
+		end
+	end,
+})
+
+rex.bind("shift+enter", "insert_newline")
