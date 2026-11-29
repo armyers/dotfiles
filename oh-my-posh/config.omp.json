@@ -99,5 +99,6 @@
     "background": "transparent"
   },
   "version": 3,
-  "final_space": true
+  "final_space": true,
+  "shell_integration": true
 }
