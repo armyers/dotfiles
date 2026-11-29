@@ -25,6 +25,9 @@ rex -C "$c" do $s.terminal.selection.copy_on_select value=true
 # Interface: highlight the active pane's edges (color: accent, the default)
 rex -C "$c" do $s.interface.active_panes.active_border value=true
 
+# Interface: focus the pane under the pointer
+rex -C "$c" do $s.interface.splits_focus.focus_follows_mouse value=true
+
 # Notifications: show agent activity (Claude Code, Codex) without sounds
 a=$s.notifications.activity
 rex -C "$c" do $a.tab_activity value=true
