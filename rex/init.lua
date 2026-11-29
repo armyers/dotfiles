@@ -237,3 +237,43 @@ rex.action({
 })
 
 rex.bind("shift+enter", "insert_newline")
+
+-- Open the focused pane's screen and scrollback in $EDITOR (nvim), in a
+-- floating pane, like CYOTE-arm's shift+cmd+e. The capture goes to a temp
+-- file that is deleted when the editor exits.
+local edit_scrollback_script = [[
+f=$(mktemp -t rex-scrollback) || exit 1
+trap 'rm -f "$f"' EXIT
+rex capture -b "$1" --trim --unwrap > "$f" || { printf 'capture failed\n'; read -r _; exit 1; }
+${EDITOR:-nvim} + "$f"
+]]
+
+rex.action({
+	name = "edit_scrollback",
+	title = "Edit Pane Scrollback",
+	run = function(ctx)
+		if not ctx.block_id then
+			return
+		end
+		local _, err = rex.session.new_layer({
+			session_id = ctx.session_id,
+			bounds = { 0.05, 0.05, 0.9, 0.9 },
+			focus = true,
+			layout = {
+				block = {
+					flavor = "com.superlogical.terminal.shell",
+					label = "scrollback",
+					options = {
+						path_prepend = { "/opt/homebrew/bin", rex_bin_dir },
+						command = { "sh", "-c", edit_scrollback_script, "sh", ctx.block_id },
+					},
+				},
+			},
+		})
+		if err ~= nil then
+			error(err, 0)
+		end
+	end,
+})
+
+rex.bind("cmd+shift+e", "edit_scrollback")
