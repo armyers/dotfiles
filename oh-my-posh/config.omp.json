@@ -14,6 +14,16 @@
       "alignment": "left",
       "segments": [
         {
+          "properties": {
+            "command": "if [ \"$TERM_PROGRAM\" = rex ]; then rex --autostart=false --timeout 500ms session inspect --json 2>/dev/null | jq -r '.label // empty'; fi",
+            "shell": "bash"
+          },
+          "style": "plain",
+          "template": " \u29c9 {{ .Output }} ",
+          "foreground": "p:os",
+          "type": "command"
+        },
+        {
           "style": "plain",
           "template": " \ue7ad {{.Profile}}{{if .Region}}@{{.Region}}{{end}} ",
           "foreground": "p:blue",
