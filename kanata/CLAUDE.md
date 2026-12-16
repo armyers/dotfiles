@@ -13,7 +13,7 @@ Three kanata keyboard remap configs and the supporting tooling:
 The three `.kbd` files are deliberately near-duplicates and kept in sync. They all implement urob's "timeless" home-row-mod pattern (see "HRM architecture" below). Differences:
 
 - The two macOS configs swap caps/esc, ctrl/cmd, and map physical Win↔Alt for Mac muscle memory. The Linux config does none of that — `lmet` stays as super so i3 can use it as `$mod`.
-- The Logitech configs add `home`/`end` → `cmd+arrow` line nav and `c`/`x`/`v`/`t`/`u` tap-hold shortcuts. The Linux config has neither.
+- The Logitech configs add `home`/`end` → `cmd+arrow` line nav and `c`/`x`/`v` tap-hold shortcuts. The Linux config has neither.
 - Each config's `defcfg` pins to a specific device hash/name (`macos-dev-names-include` on Mac, `linux-dev-names-include` on Linux).
 
 ## Commands
@@ -55,7 +55,7 @@ Three pieces work together:
 
 A consequence of the streak shield: 2-key HRM chords in `defchordsv2` only fire from a cold start (no typing in the last 150ms). This is intentional.
 
-The `c`/`x`/`v`/`t`/`u` aliases (macOS configs only) share the outer `tap-hold-release-keys` shape but their hold action is `(macro …)` and their release-keys list is `$typing-keys` (force-tap on _any_ typing key, not bilateral).
+The `c`/`x`/`v` aliases (macOS configs only) share the outer `tap-hold-release-keys` shape but their hold action is `(macro …)` and their release-keys list is `$typing-keys` (force-tap on _any_ typing key, not bilateral).
 
 ## Cheatsheet pipeline
 

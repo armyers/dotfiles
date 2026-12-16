@@ -69,7 +69,7 @@
 )
 
 (defsrc
-  caps  lmet  lalt  a  s  d  f  j  k  l  ;  home  end  c  x  v  t  esc  u
+  caps  lmet  lalt  a  s  d  f  j  k  l  ;  home  end  c  x  v  esc
 )
 
 (defalias
@@ -145,19 +145,20 @@
          (macro C-S-v)
          $typing-keys)
 
-  t    (tap-hold-release-keys $shortcut-tap $shortcut-hold
-         (tap-dance-eager $dance-timeout (
-           t
-           t))
-         (macro C-spc)
-         $typing-keys)
-
-  u    (tap-hold-release-keys $shortcut-tap $shortcut-hold
-         (tap-dance-eager $dance-timeout (
-           u
-           u))
-         (macro C-spc)
-         $typing-keys)
+;; NOTE: no longer needed since I'm not using tmux or zellij
+;;  t    (tap-hold-release-keys $shortcut-tap $shortcut-hold
+;;         (tap-dance-eager $dance-timeout (
+;;           t
+;;           t))
+;;         (macro C-spc)
+;;         $typing-keys)
+;;
+;;  u    (tap-hold-release-keys $shortcut-tap $shortcut-hold
+;;         (tap-dance-eager $dance-timeout (
+;;           u
+;;           u))
+;;         (macro C-spc)
+;;         $typing-keys)
 )
 
 ;; 2-key chord combinations of the HRM keys. Press both within 50ms →
@@ -188,11 +189,11 @@
 )
 
 (deflayer base
-  @cap  @swcmd  @swopt  @a  @s  @d  @f  @j  @k  @l  @scln  @hm  @ed  @c  @x  @v  @t  caps  @u
+  @cap  @swcmd  @swopt  @a  @s  @d  @f  @j  @k  @l  @scln  @hm  @ed  @c  @x  @v  caps
 )
 
 ;; Streak layer: HRMs become plain letters; everything else mirrors base.
 ;; Entered on any HRM tap; left after $idle-timeout of inactivity.
 (deflayer nomods
-  @cap  @swcmd  @swopt  a   s   d   f   j   k   l   ;      @hm  @ed  @c  @x  @v  @t  caps  @u
+  @cap  @swcmd  @swopt  a   s   d   f   j   k   l   ;      @hm  @ed  @c  @x  @v  caps
 )

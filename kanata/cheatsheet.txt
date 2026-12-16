@@ -28,8 +28,6 @@
    c                                cmd+c
    x                                cmd+x
    v                                ctrl+shift+v
-   t                                ctrl+space
-   u                                ctrl+space
 
  CHORDS  (press both within 50ms → combo held while either is held)
    a + s                            ctrl+shift
