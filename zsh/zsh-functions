@@ -52,3 +52,9 @@ fzf_git_log_pickaxe() {
          git show $commit
      fi
 }
+
+with-agent-gh() {
+  local token
+  token=$(security find-generic-password -a "$USER" -s "gh-agent-token" -w) || return 1
+  GH_TOKEN="$token" GITHUB_TOKEN="$token" "$@"
+}
