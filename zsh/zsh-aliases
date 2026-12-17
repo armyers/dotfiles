@@ -28,3 +28,4 @@ alias trim='sed -e "s/^[[:space:]][[:space:]]*$//" -e "s/[[:space:]][[:space:]]*
 alias clear-mh-env-vars='source ~/bin/clear-mh-env-vars.sh'
 alias clear-aws-env-vars='source ~/bin/clear-aws-env-vars.sh'
 alias yless='jless --yaml'
+alias claude='with-agent-gh claude'
